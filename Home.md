@@ -87,7 +87,9 @@ _lines starting with "#" are comments and will not be read by the interpreter as
 the variables:
 
 `TIMEOUT=30`
+
 `LOGIN_TIMEOUT=60`
+
 `SLEEP=60`
 
 have default values that work well in most cases, if you feel the need to change them here's what they do:
@@ -109,13 +111,17 @@ RUN_SCRIPT either a script to launch starbound or the server executable itself i
 these should be set to the service name you plan on giving to the starbound server.
 
 `SERVICE_STOP="systemctl stop <service name>"`
+
 `SERVICE_START="systemctl start <service name>"`
+
 `SERVICE_RESTART="systemctl start <service name>"`
 
 if you don't need the starbound server as a system wide service they should be set as:
 
 `SERVICE_STOP="$0 stop"`
+
 `SERVICE_START="$0 start"`
+
 `SERVICE_RESTART="$0 stop ; $0 start"`
 
 
@@ -126,3 +132,10 @@ if you don't need the starbound server as a system wide service they should be s
 Now that you've setup the script is time to put it in a sensible location, I would recommend the directory `/usr/local/bin` if you want the script to be accessible by all users so they can manage the server if they have sudo privileges, otherwise the script can be kept in any random location you want, just make sure it has porper permissions (755) you can do this by running `chmod 755 star-server`, you are now, ready to go!.
 
 ## How to use it?
+
+Here's a breakdown of every single option in the script:
+
+### demonize
+
+`star-server demonize` summons satan to your server... kidding, what it actually does is launch the server normally but keep the prompt until it's closed or crashed, this is useful for integration with systemd and not really useful for standalone setups.
+
