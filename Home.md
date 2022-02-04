@@ -139,3 +139,84 @@ Here's a breakdown of every single option in the script:
 
 `star-server demonize` summons satan to your server... kidding, what it actually does is launch the server normally but keep the prompt until it's closed or crashed, this is useful for integration with systemd and not really useful for standalone setups.
 
+### start
+`star-server start` starts up the server
+
+**it's important to note that this function should not be called when dealing with a systemd handled setup**
+
+### stop
+`star-server stop` stops the server
+
+**it's important to note that this function should not be called when dealing with a systemd handled setup**
+
+### update
+
+`star-server update <modpack URL>` it takes in a steam workshop modpack url and installs it/updates it
+
+symlinks are used to link up mods unless --cp is specified
+
+### unlink
+
+`star-server unlink` removes all mods from the mods folder, does not delete them from steam
+
+### relink
+
+`star-server relink` removes all mods from the mods folder and links them up again, does not delete them from steam
+
+symlinks are used to link up mods unless --cp is specified
+
+### reset-universe
+
+`star-server reset-universe` renames the universe folder, therefore the starbound server creates a new one, does not delete the old one.
+
+### hook-log
+
+`star-server hook-log` runs tail -f on the current starbound server logfile allowing you to see it in real time without attaching the screen the server is running on, so you can safely do ctrl+c
+
+### get-last-log
+
+`star-server get-last-log` does what you expect.
+
+### get-all-logs
+
+`star-server get-all-logs` as previous but instead you get all the logs into the current directory instead of just the last one
+
+### config
+
+`star-server config` runs nano on the starbound server config
+
+### sbdir
+
+`star-server sbdir` shows you the starbound directory's absolute path
+
+### --boring
+
+when combined with other option it turns of color coding, so you can pipe the output of the script into a file without ending with stuff like "\e[33" in it
+
+### --delete-workshop
+
+when combined with the update option it deltes the workshop contents before performing the installation/update of the mods
+
+### --start
+
+when combined with the update command causes the server to start up right after it's been updated
+
+### --stop
+
+when combined with the update command causes the server to stop when mods are updated, this is recommended since it's not really a good idea to update mods on the fly
+
+### --restart
+
+same as combining --stop and --start
+
+### --dry-run
+
+when combined with update it will do every step but won't actually run steamcmd to update the mods
+
+### --cp
+
+when combined with update or relink causes to make copies of the mods instead of symbolic links
+
+### --mod
+
+expects a workshop content id right after it, allows you to add extra mods to a modpack
