@@ -35,8 +35,9 @@ you can find your repository list by using the next command:
 
 add the word **non-free** at the end of your respository URI if it's not already there, it should look something like this:
 
-`deb http://deb.debian.org/debian bullseye main contrib non-free
-deb-src http://deb.debian.org/debian bullseye main contrib non-free`
+`deb http://deb.debian.org/debian bullseye main contrib non-free`
+
+`deb-src http://deb.debian.org/debian bullseye main contrib non-free`
 
 once that's done hit ctrl+x and save nano is gonna tell you how to in the bottom corner of the terminal.
 
@@ -191,7 +192,7 @@ symlinks are used to link up mods unless --cp is specified
 
 ### --boring
 
-when combined with other option it turns of color coding, so you can pipe the output of the script into a file without ending with stuff like "\e[33" in it
+when combined with other option it turns off color coding, so you can pipe the output of the script into a file without ending with stuff like "\e[33" in it
 
 ### --delete-workshop
 
