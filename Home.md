@@ -8,7 +8,10 @@ YOUR-AWESM takes care of launching/stopping a starbound server within a screen, 
 
 ## How to run it?
 
-**The current YOUR-AWESM stable release requires some bash script editing to get running, but this is soon to be changed to a proper cli application.**
+**IT IS HIGHLY ADVICED TO INSTALL THE DEB PACKAGE INSTEAD OF PERFORMING A MANUAL INSTALL**
+However if you install it manually do it linked from the repository on the master branch, stable updates are shipped there. or the cutting edge branch, which, may have bugs but it's the newest one, DO NOT USE THE **DEV** PREFIXED BRANCHES AS YOUR PRODUCTION INSTALL.
+
+**The current YOUR-AWESM stable release DOES NOT require bash script editing anymore.**
 
 **If you know how to install and run steamcmd already, skip over to the section that says running the script.**
 
@@ -76,61 +79,6 @@ once you've logged into your accound type the following command:
 **211820** is the appid of starbound this is going to install starbound.
 
 once it's done you can exit out of steam with the `quit` command, this will automatically log you off too.
-
-## How to actually run it?
-
-Once you've installed starbound, steamcmd, screen and wget you need to edit a couple variables on the script itself, remember the `star-server` one, the others are just utilities for development.
-
-open the script on your favourite text editor and comence the configuration, before tho it's important to point out that ANY text after the line that says _"# ~~~~~~~~~~~~~~~~~~~~~~~ SCRIPT STARTS HERE"_ is the actual code and messing with it without some basic programming knowledge may result in it not working. However this is free software you're free to touch anything if you wish ;).
-
-_lines starting with "#" are comments and will not be read by the interpreter as code._
-
-the variables:
-
-`TIMEOUT=30`
-
-`LOGIN_TIMEOUT=60`
-
-`SLEEP=60`
-
-have default values that work well in most cases, if you feel the need to change them here's what they do:
-
-* `TIMEOUT` is the time that it waits in seconds before assuming the server is locked up and kills it when the stop command is called. 30s is plenty since starbound servers typically shut down in about 10 seconds at most even with 100+ mods.
-* `LOGIN_TIMEOUT` is a legacy variable, doesn't have use.
-* `SLEEP` is the time in seconds the script speends sleeping before checking on the server to see if it's still up. Too low of a value will result in high CPU usage and too high of a value will result in the script taking a long time to realise it when the server crashes.
-
-`SCREEN_NAME` is the name of the screen on which the server is going to be run, this can be whatever you want although you should avoid special characters and spaces. use "_" instead, for example: `SCREEN_NAME="My_Awesome_Starbound_server"`.
-
-`WORKING_DIR` should be set to the absolute path of the starbound "linux" folder, usually located inside the starbound root directory, steam usually installs starbound in one of these locations:
-
-* ~/.steam/steam/steamapps
-* ~/.steam/steam/SteamApps
-* ~/.steam/debian-installation/steamapps
-
-RUN_SCRIPT either a script to launch starbound or the server executable itself in which case it should be set to: `RUN_SCRIPT="./starbound_server"`
-
-these should be set to the service name you plan on giving to the starbound server.
-
-`SERVICE_STOP="systemctl stop <service name>"`
-
-`SERVICE_START="systemctl start <service name>"`
-
-`SERVICE_RESTART="systemctl start <service name>"`
-
-if you don't need the starbound server as a system wide service they should be set as:
-
-`SERVICE_STOP="$0 stop"`
-
-`SERVICE_START="$0 start"`
-
-`SERVICE_RESTART="$0 stop ; $0 start"`
-
-
-`USERNAME` should be the user that is going to run the starbound server, if you don't know your username you can verify it with the command: `whoami`, for example: `USERNAME="JhonSmith"`
-
-`ON_0_MODS` can be set to either `skip` or `crash`, `skip` skips the mod update if it fails to retrieve them, crash does what you expect.
-
-Now that you've setup the script is time to put it in a sensible location, I would recommend the directory `/usr/local/bin` if you want the script to be accessible by all users so they can manage the server if they have sudo privileges, otherwise the script can be kept in any random location you want, just make sure it has porper permissions (755) you can do this by running `chmod 755 star-server`, you are now, ready to go!.
 
 ## How to use it?
 
