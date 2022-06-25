@@ -82,7 +82,10 @@ once it's done you can exit out of steam with the `quit` command, this will auto
 
 ## How to use it?
 
-Here's a breakdown of every single option in the script:
+Try to read the manual provided with the package instead, it's more comprehensive.
+If you would like to read the manual outside of the program: [Master branch manual](https://github.com/Reiikz/your-awesm/blob/master/manual.5) [cutting edge branch manual](https://github.com/Reiikz/your-awesm/blob/cutting-edge/manual.5)
+
+Main program functions:
 
 ### demonize
 
